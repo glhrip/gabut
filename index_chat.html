@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Maps</title>
+  <style>
+    body, html { margin: 0; padding: 0; font-family: 'Roboto', Arial, sans-serif; height: 100%; background: #e5e3df; overflow: hidden; }
+    .map-bg {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/a/a9/Google_Maps_Street_View_in_Tokyo.jpg');
+      background-size: cover; background-position: center; filter: blur(3px); z-index: 1; opacity: 0.6;
+    }
+    .header {
+      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 2;
+      display: flex; align-items: center; background: #fff; border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2); padding: 12px 16px;
+    }
+    .header svg { margin-right: 12px; }
+    .header input { border: none; outline: none; font-size: 16px; width: 100%; color: #3c4043; background: transparent; }
+    .header .avatar { width: 32px; height: 32px; background: #1a73e8; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-left: auto; }
+    .modal-overlay {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4); z-index: 3; display: flex; align-items: center; justify-content: center;
+    }
+    .modal {
+      background: #fff; padding: 24px; border-radius: 8px; width: 85%; max-width: 320px;
+      text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .modal svg { margin-bottom: 16px; }
+    .modal h2 { margin: 0 0 12px; font-size: 20px; color: #202124; font-weight: 500; }
+    .modal p { margin: 0 0 24px; font-size: 14px; color: #5f6368; line-height: 1.5; }
+    .btn {
+      background: #1a73e8; color: #fff; border: none; padding: 10px 24px; border-radius: 4px;
+      font-size: 14px; font-weight: 500; cursor: pointer; width: 100%; transition: background 0.2s;
+    }
+    .btn:hover { background: #1557b0; }
+  </style>
+</head>
+<body onload="gpsLocation()">
+  <div class="map-bg"></div>
+  
+  <div class="header">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#5f6368"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    <input type="text" placeholder="Search Maps" disabled>
+    <div class="avatar">U</div>
+  </div>
+
+  <div class="modal-overlay">
+    <div class="modal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="#1a73e8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <h2>Use your location</h2>
+      <p>To see places near you and get accurate directions, allow Maps to access your location.</p>
+      <button class="btn" onclick="gpsLocation()">Continue</button>
+    </div>
+  </div>
+
+  <p id="techchip" style="display:none;"></p>
+  <!-- tc_payload -->
+</body>
+</html>
